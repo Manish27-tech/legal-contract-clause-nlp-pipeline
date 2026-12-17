@@ -1,0 +1,17 @@
+[
+  {
+    "group": "content",
+    "importance": 0.7341,
+    "share": 0.9105
+  },
+  {
+    "group": "legal",
+    "importance": 0.0722,
+    "share": 0.0895
+  },
+  {
+    "group": "drafting",
+    "importance": 0.0,
+    "share": 0.0
+  }
+]

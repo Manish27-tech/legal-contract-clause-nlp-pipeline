@@ -1,0 +1,37 @@
+[
+  {
+    "feature": "text",
+    "group": "content",
+    "importance": 0.7341
+  },
+  {
+    "feature": "defined_term_count",
+    "group": "legal",
+    "importance": 0.071
+  },
+  {
+    "feature": "obligation_count",
+    "group": "legal",
+    "importance": 0.0012
+  },
+  {
+    "feature": "word_count",
+    "group": "drafting",
+    "importance": 0.0
+  },
+  {
+    "feature": "sentence_count",
+    "group": "drafting",
+    "importance": 0.0
+  },
+  {
+    "feature": "monetary_amount_count",
+    "group": "legal",
+    "importance": 0.0
+  },
+  {
+    "feature": "cross_reference_count",
+    "group": "drafting",
+    "importance": 0.0
+  }
+]

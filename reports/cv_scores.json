@@ -1,0 +1,42 @@
+{
+  "logistic_regression": {
+    "accuracy": 0.9679,
+    "balanced_accuracy": 0.968,
+    "macro_f1": 0.9679,
+    "weighted_f1": 0.9679,
+    "roc_auc": 0.9796,
+    "log_loss": 0.2336,
+    "macro_f1_std": 0.0041,
+    "fit_seconds": 1.457
+  },
+  "linear_svm": {
+    "accuracy": 0.9679,
+    "balanced_accuracy": 0.968,
+    "macro_f1": 0.9679,
+    "weighted_f1": 0.9679,
+    "roc_auc": 0.9802,
+    "log_loss": 0.2047,
+    "macro_f1_std": 0.0041,
+    "fit_seconds": 1.536
+  },
+  "sgd_log_loss": {
+    "accuracy": 0.9658,
+    "balanced_accuracy": 0.9659,
+    "macro_f1": 0.9659,
+    "weighted_f1": 0.9659,
+    "roc_auc": 0.9786,
+    "log_loss": 0.5389,
+    "macro_f1_std": 0.0056,
+    "fit_seconds": 0.868
+  },
+  "multinomial_nb": {
+    "accuracy": 0.9679,
+    "balanced_accuracy": 0.968,
+    "macro_f1": 0.9679,
+    "weighted_f1": 0.9679,
+    "roc_auc": 0.9802,
+    "log_loss": 0.9365,
+    "macro_f1_std": 0.0041,
+    "fit_seconds": 0.521
+  }
+}
