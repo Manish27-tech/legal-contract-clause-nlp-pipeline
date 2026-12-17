@@ -1,0 +1,337 @@
+{
+  "project": "legal-contract-clause-nlp-pipeline",
+  "task": "six-clause synthetic contract classification",
+  "clauses": {
+    "confidentiality": "Confidentiality",
+    "termination": "Termination",
+    "indemnification": "Indemnification",
+    "governing_law": "Governing Law",
+    "payment_terms": "Payment Terms",
+    "limitation_of_liability": "Limitation of Liability"
+  },
+  "best_model": "logistic_regression",
+  "trained_at": "2026-12-17T16:15:27.169877+00:00",
+  "cv_folds": 3,
+  "random_state": 42,
+  "dataset": {
+    "train_rows": 2400,
+    "test_rows": 600,
+    "clause_count": 6,
+    "clauses": [
+      {
+        "code": "confidentiality",
+        "name": "Confidentiality",
+        "train_rows": 405,
+        "test_rows": 99,
+        "share_train": 0.1688
+      },
+      {
+        "code": "termination",
+        "name": "Termination",
+        "train_rows": 400,
+        "test_rows": 99,
+        "share_train": 0.1667
+      },
+      {
+        "code": "indemnification",
+        "name": "Indemnification",
+        "train_rows": 396,
+        "test_rows": 104,
+        "share_train": 0.165
+      },
+      {
+        "code": "governing_law",
+        "name": "Governing Law",
+        "train_rows": 407,
+        "test_rows": 101,
+        "share_train": 0.1696
+      },
+      {
+        "code": "payment_terms",
+        "name": "Payment Terms",
+        "train_rows": 394,
+        "test_rows": 100,
+        "share_train": 0.1642
+      },
+      {
+        "code": "limitation_of_liability",
+        "name": "Limitation of Liability",
+        "train_rows": 398,
+        "test_rows": 97,
+        "share_train": 0.1658
+      }
+    ],
+    "stat_features": [
+      "word_count",
+      "sentence_count",
+      "defined_term_count",
+      "obligation_count",
+      "monetary_amount_count",
+      "cross_reference_count"
+    ],
+    "mean_word_count_train": 73.0,
+    "mean_sentence_count_train": 5.2,
+    "mean_defined_terms_train": 0.5,
+    "obligation_rate_train": 0.9329,
+    "monetary_rate_train": 0.1996,
+    "cross_reference_rate_train": 1.0
+  },
+  "features": {
+    "text": {
+      "column": "text",
+      "word_tfidf": "1-2 grams, sublinear, max 6000"
+    },
+    "stats": {
+      "features": [
+        "word_count",
+        "sentence_count",
+        "defined_term_count",
+        "obligation_count",
+        "monetary_amount_count",
+        "cross_reference_count"
+      ],
+      "impute": "median",
+      "scale": "standard"
+    },
+    "feature_count": 7
+  },
+  "cv_scores": {
+    "logistic_regression": {
+      "accuracy": 0.9679,
+      "balanced_accuracy": 0.968,
+      "macro_f1": 0.9679,
+      "weighted_f1": 0.9679,
+      "roc_auc": 0.9796,
+      "log_loss": 0.2336,
+      "macro_f1_std": 0.0041,
+      "fit_seconds": 1.457
+    },
+    "linear_svm": {
+      "accuracy": 0.9679,
+      "balanced_accuracy": 0.968,
+      "macro_f1": 0.9679,
+      "weighted_f1": 0.9679,
+      "roc_auc": 0.9802,
+      "log_loss": 0.2047,
+      "macro_f1_std": 0.0041,
+      "fit_seconds": 1.536
+    },
+    "sgd_log_loss": {
+      "accuracy": 0.9658,
+      "balanced_accuracy": 0.9659,
+      "macro_f1": 0.9659,
+      "weighted_f1": 0.9659,
+      "roc_auc": 0.9786,
+      "log_loss": 0.5389,
+      "macro_f1_std": 0.0056,
+      "fit_seconds": 0.868
+    },
+    "multinomial_nb": {
+      "accuracy": 0.9679,
+      "balanced_accuracy": 0.968,
+      "macro_f1": 0.9679,
+      "weighted_f1": 0.9679,
+      "roc_auc": 0.9802,
+      "log_loss": 0.9365,
+      "macro_f1_std": 0.0041,
+      "fit_seconds": 0.521
+    }
+  },
+  "metrics": {
+    "accuracy": 0.975,
+    "balanced_accuracy": 0.9751,
+    "macro_f1": 0.9749,
+    "weighted_f1": 0.9751,
+    "roc_auc": 0.9858,
+    "log_loss": 0.1745,
+    "confusion_matrix": [
+      [
+        98,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        97,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        99,
+        0,
+        1,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        99,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        99,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        0,
+        0,
+        93
+      ]
+    ],
+    "labels": [
+      "confidentiality",
+      "termination",
+      "indemnification",
+      "governing_law",
+      "payment_terms",
+      "limitation_of_liability"
+    ],
+    "per_class": [
+      {
+        "code": "confidentiality",
+        "name": "Confidentiality",
+        "precision": 0.98,
+        "recall": 0.9899,
+        "f1": 0.9849,
+        "support": 99
+      },
+      {
+        "code": "termination",
+        "name": "Termination",
+        "precision": 0.97,
+        "recall": 0.9798,
+        "f1": 0.9749,
+        "support": 99
+      },
+      {
+        "code": "indemnification",
+        "name": "Indemnification",
+        "precision": 0.99,
+        "recall": 0.9519,
+        "f1": 0.9706,
+        "support": 104
+      },
+      {
+        "code": "governing_law",
+        "name": "Governing Law",
+        "precision": 0.99,
+        "recall": 0.9802,
+        "f1": 0.9851,
+        "support": 101
+      },
+      {
+        "code": "payment_terms",
+        "name": "Payment Terms",
+        "precision": 0.99,
+        "recall": 0.99,
+        "f1": 0.99,
+        "support": 100
+      },
+      {
+        "code": "limitation_of_liability",
+        "name": "Limitation of Liability",
+        "precision": 0.93,
+        "recall": 0.9588,
+        "f1": 0.9442,
+        "support": 97
+      }
+    ],
+    "top_confusions": [
+      {
+        "observed": "indemnification",
+        "predicted": "limitation_of_liability",
+        "count": 3
+      },
+      {
+        "observed": "limitation_of_liability",
+        "predicted": "termination",
+        "count": 2
+      },
+      {
+        "observed": "confidentiality",
+        "predicted": "limitation_of_liability",
+        "count": 1
+      },
+      {
+        "observed": "termination",
+        "predicted": "governing_law",
+        "count": 1
+      },
+      {
+        "observed": "termination",
+        "predicted": "limitation_of_liability",
+        "count": 1
+      }
+    ]
+  },
+  "group_importance": [
+    {
+      "group": "content",
+      "importance": 0.7341,
+      "share": 0.9105
+    },
+    {
+      "group": "legal",
+      "importance": 0.0722,
+      "share": 0.0895
+    },
+    {
+      "group": "drafting",
+      "importance": 0.0,
+      "share": 0.0
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "text",
+      "group": "content",
+      "importance": 0.7341
+    },
+    {
+      "feature": "defined_term_count",
+      "group": "legal",
+      "importance": 0.071
+    },
+    {
+      "feature": "obligation_count",
+      "group": "legal",
+      "importance": 0.0012
+    },
+    {
+      "feature": "word_count",
+      "group": "drafting",
+      "importance": 0.0
+    },
+    {
+      "feature": "sentence_count",
+      "group": "drafting",
+      "importance": 0.0
+    },
+    {
+      "feature": "monetary_amount_count",
+      "group": "legal",
+      "importance": 0.0
+    },
+    {
+      "feature": "cross_reference_count",
+      "group": "drafting",
+      "importance": 0.0
+    }
+  ]
+}
